@@ -1,5 +1,3 @@
-# Backend Overview
-
 The backend is an ASP.NET Core Web API that exposes REST endpoints and a SignalR hub.
 
 ## Main folders
