@@ -1,7 +1,3 @@
-# CI/CD
-
-The project can use GitHub Actions for CI and CD.
-
 ## CI goals
 
 CI should verify that the application builds successfully.
