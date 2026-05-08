@@ -21,17 +21,17 @@ The project is intended for learning, portfolio demonstration, and understanding
 
 ## Documentation pages
 
-- [Getting Started](./Getting-Started.md)
-- [Architecture](./Architecture.md)
-- [Backend Overview](./Backend-Overview.md)
-- [Frontend Overview](./Frontend-Overview.md)
-- [Trading Concepts](./Trading-Concepts.md)
-- [API Reference](./API-Reference.md)
-- [Redis Data Model](./Redis-Data-Model.md)
-- [SignalR Streaming](./SignalR-Streaming.md)
-- [CI/CD](./CI-CD.md)
-- [Troubleshooting](./Troubleshooting.md)
-- [Roadmap](./Roadmap.md)
+- [Getting Started](./Getting-Started)
+- [Architecture](./Architecture)
+- [Backend Overview](./Backend-Overview)
+- [Frontend Overview](./Frontend-Overview)
+- [Trading Concepts](./Trading-Concepts)
+- [API Reference](./API-Reference)
+- [Redis Data Model](./Redis-Data-Model)
+- [SignalR Streaming](./SignalR-Streaming)
+- [CI/CD](./CI-CD)
+- [Troubleshooting](./Troubleshooting)
+- [Roadmap](./Roadmap)
 
 ## What this project is not
 
