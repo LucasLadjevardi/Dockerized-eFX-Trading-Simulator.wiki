@@ -1,6 +1,3 @@
-
-# API Reference
-
 The backend exposes REST endpoints for prices, quotes, trades, and positions.
 
 Base URL when running locally:
