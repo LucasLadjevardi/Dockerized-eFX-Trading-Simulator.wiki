@@ -1,5 +1,3 @@
-# Architecture
-
 The simulator is split into three Docker services:
 
 ```text
