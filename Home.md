@@ -2,7 +2,7 @@
 
 Welcome to the project documentation for the **Dockerized eFX Trading Simulator**.
 
-This project is a Dockerized electronic foreign exchange trading simulator built with **ASP.NET Core**, **React**, **SignalR**, **Redis**, **Nginx**, and **Docker Compose**.
+This project is a Dockerized electronic foreign exchange trading simulator built with **ASP.NET Core**, **React**, **SignalR**, **Redis**, **PostgreSQL**, **Nginx**, and **Docker Compose**.
 
 It simulates a simplified eFX workflow:
 
@@ -11,27 +11,29 @@ simulated market prices
   -> live price streaming
   -> quote request
   -> quote expiry
-  -> trade execution
-  -> risk checks
+  -> atomic trade execution
+  -> pre-trade risk checks
+  -> durable trade storage
   -> position updates
   -> unrealized P&L
+  -> realized P&L
 ```
 
 The project is intended for learning, portfolio demonstration, and understanding how trading-style applications can be structured.
 
 ## Documentation pages
 
-- [Getting Started](./Getting-Started)
-- [Architecture](./Architecture)
-- [Backend Overview](./Backend-Overview)
-- [Frontend Overview](./Frontend-Overview)
-- [Trading Concepts](./Trading-Concepts)
-- [API Reference](./API-Reference)
-- [Redis Data Model](./Redis-Data-Model)
-- [SignalR Streaming](./SignalR-Streaming)
-- [CI/CD](./CI-CD)
-- [Troubleshooting](./Troubleshooting)
-- [Roadmap](./Roadmap)
+- [Getting Started](./Getting-Started.md)
+- [Architecture](./Architecture.md)
+- [Backend Overview](./Backend-Overview.md)
+- [Frontend Overview](./Frontend-Overview.md)
+- [Trading Concepts](./Trading-Concepts.md)
+- [API Reference](./API-Reference.md)
+- [Redis Data Model](./Redis-Data-Model.md)
+- [SignalR Streaming](./SignalR-Streaming.md)
+- [CI/CD](./CI-CD.md)
+- [Troubleshooting](./Troubleshooting.md)
+- [Roadmap](./Roadmap.md)
 
 ## What this project is not
 
