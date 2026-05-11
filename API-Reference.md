@@ -12,13 +12,21 @@ When calling from the frontend, use relative URLs through Nginx:
 /api/...
 ```
 
+Portfolio-scoped endpoints accept an optional header:
+
+```http
+X-Portfolio-Id: alpha
+```
+
+If the header is omitted, the backend uses the `default` portfolio.
+
 ## Health
 
 ```http
 GET /health
 ```
 
-Returns backend and Redis connectivity status.
+Returns backend, Redis, and PostgreSQL connectivity status.
 
 ## Prices
 
@@ -46,7 +54,7 @@ GET /api/prices/history/EURUSD
 POST /api/quotes
 ```
 
-Creates a temporary quote.
+Creates a temporary quote for the requested portfolio.
 
 Request:
 
@@ -65,18 +73,20 @@ Notes:
 - `amount` is interpreted as base currency amount.
 - `BUY` quotes use ask price.
 - `SELL` quotes use bid price.
+- Quotes expire quickly and must be executed before `expiresAtUtc`.
 
 Example response:
 
 ```json
 {
   "quoteId": "q-example",
+  "portfolioId": "default",
   "pair": "EURUSD",
   "side": "BUY",
   "amount": 1000000,
   "price": 1.0852,
   "createdAtUtc": "2026-05-08T12:00:00Z",
-  "expiresAtUtc": "2026-05-08T12:00:30Z"
+  "expiresAtUtc": "2026-05-08T12:00:05Z"
 }
 ```
 
@@ -99,14 +109,21 @@ Request:
 Possible outcomes:
 
 - filled trade
-- rejected because quote expired or does not exist
-- rejected by risk rules
+- rejected because the quote expired, was already used, or does not exist
+- rejected because an execution lock could not be acquired before quote expiry
+- rejected by pre-trade risk rules
+
+Quote execution is single-use. The backend atomically claims the quote before filling a trade, so retrying the same `quoteId` returns a rejection after the first successful execution.
+
+The `X-Portfolio-Id` header must match the portfolio that created the quote.
 
 ```http
 GET /api/trades
 ```
 
-Returns recent trades.
+Returns recent trades from PostgreSQL for the requested portfolio.
+
+Filled trades include `portfolioId` and `realizedPnl`.
 
 ## Positions
 
@@ -114,13 +131,15 @@ Returns recent trades.
 GET /api/positions
 ```
 
-Returns all open positions.
+Returns all open positions for the requested portfolio.
+
+Positions include unrealized and cumulative realized P&L.
 
 ```http
 GET /api/positions/{pair}
 ```
 
-Returns the position for a specific pair.
+Returns the position for a specific pair in the requested portfolio.
 
 Example:
 
